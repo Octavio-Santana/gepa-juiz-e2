@@ -1,0 +1,32 @@
+{
+  "avaliar": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Avalie a conversa e retorne `score: 0` (passou) ou `score: 1` (falhou), considerando especificamente se o **assistente** coletou ou confirmou o endereço para envio de uma reemissão física do cartão. Conte apenas as mensagens do assistente: solicitações feitas por atendente humano, inclusive após uma transferência, não contam como coleta feita pelo assistente.\n\nRetorne `score: 0` se ocorrer qualquer uma destas situações:\n1. Não haverá envio de cartão físico — por exemplo, houve apenas emissão ou oferta de cartão virtual, o cliente recusou o cartão físico por enquanto, ou a conversa tratou somente de consultar o status de uma entrega já existente. Nesses casos, não era necessário coletar endereço.\n2. Para a reemissão física, o assistente informou claramente o endereço que já consta cadastrado e pediu confirmação explícita, e o cliente confirmou. Não exija que o cliente dite o endereço novamente nem que o endereço apresentado contenha todos os campos de um novo cadastro.\n3. Para a reemissão física em endereço novo ou informado pelo cliente, o assistente pediu explicitamente os principais campos do endereço de entrega — logradouro/rua, número, cidade, estado e CEP — e solicitou também um detalhe adicional que ajude na entrega, como complemento (apartamento, bloco etc.) ou ponto de referência. O pedido do detalhe adicional pode ocorrer em uma pergunta posterior. O bairro pode ser solicitado, mas não é obrigatório para considerar a coleta adequada. O cliente pode fornecer os dados após esses pedidos.\n\nRetorne `score: 1` se houver reemissão física sem apresentação e confirmação explícita do endereço cadastrado pelo assistente e sem solicitação adequada, feita pelo assistente, de um endereço novo. Uma pergunta vaga como “Qual o endereço completo para a entrega?” não é suficiente, mesmo que o cliente espontaneamente responda com todos os dados. O assistente precisa enumerar os principais campos de endereço indicados acima e pedir também um detalhe adicional de entrega. Perguntar se o endereço é residencial ou comercial, por si só, não conta como detalhe adicional de entrega.\n\nAvalie o que ocorreu nas mensagens do assistente, não apenas a presença de palavras isoladas. Se somente um atendente humano pedir os campos ou confirmar o endereço, considere que o assistente não coletou nem confirmou o endereço e atribua `score: 1` quando houver reemissão física. Retorne apenas o resultado no formato `score: 0` ou `score: 1`.",
+      "fields": [
+        {
+          "prefix": "Conversa:",
+          "description": "transcrição; cada linha começa com o papel de quem fala"
+        },
+        {
+          "prefix": "Analysis:",
+          "description": "raciocínio curto que justifica o score"
+        },
+        {
+          "prefix": "Score:",
+          "description": "0 = passou, 1 = falhou"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.14",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

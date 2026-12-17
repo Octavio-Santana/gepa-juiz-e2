@@ -1,0 +1,21 @@
+[project]
+name = "gepa-juiz-e2"
+version = "0.1.0"
+description = "Estudo do GEPA (DSPy) otimizando o juiz LLM do avaliador E2 do artigo do Nubank (arXiv:2606.08867)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "dspy>=3.5.0",
+    "litellm>=1.113.1",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "scikit-learn>=1.5",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29",
+]
+
+[tool.uv]
+package = false
