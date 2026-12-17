@@ -1,6 +1,6 @@
 # gepa-juiz-e2
 
-Estudo do **GEPA** (otimizador de prompts do DSPy) aplicado a um **juiz LLM**: reproduz, com dados sintéticos, o avaliador E2 do artigo do Nubank *Building Customer Support AI Agents at 100M-User Scale* (arXiv:2606.08867) e testa se o juiz otimizado generaliza.
+Estudo do **GEPA** (otimizador de prompts do DSPy) aplicado a um **juiz LLM**: reproduz, com dados sintéticos, o avaliador E2 do artigo do Nubank *Building Customer Support AI Agents at 100M-User Scale* ([arXiv:2606.08867](https://arxiv.org/abs/2606.08867)) e testa se o juiz otimizado generaliza.
 
 **Documento completo (teoria, o que foi feito, resultados e onde aplicar):** [docs/estudo-gepa-juiz-e2.md](docs/estudo-gepa-juiz-e2.md)
 

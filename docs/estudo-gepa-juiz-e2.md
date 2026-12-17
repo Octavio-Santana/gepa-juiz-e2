@@ -1,6 +1,7 @@
 # GEPA para otimizar juízes LLM: estudo com o avaliador E2 do Nubank
 
-> **Para quem é:** cientistas de dados do time que não acompanharam o estudo e não leram o artigo.
+> **Artigo:** [Building Customer Support AI Agents at 100M-User Scale: An Evaluation-Driven Framework](https://arxiv.org/abs/2606.08867) (Nubank, KDD '26).
+>
 > **Código:** `01_otimizacao.ipynb` (otimização) e `02_generalizacao.ipynb` (testes de generalização), neste repositório.
 
 ## Sumário
